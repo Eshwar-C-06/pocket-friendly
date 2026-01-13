@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Pocket Friendly</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: radial-gradient(circle at 10% 20%, rgba(61, 52, 139, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(247, 184, 1, 0.1) 0%, transparent 50%);
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 520px;
+            padding: 20px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .auth-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="card glass-panel" id="login-card" style="padding: 44px 40px;">
+            <div class="auth-header">
+                <a href="index.html" class="logo"
+                    style="display: block; margin-bottom: 24px; font-size: 1.8rem;">Pocket<span>Friendly</span></a>
+                <h1>Join Our Community</h1>
+                <p style="color: var(--color-text-secondary); font-size: 0.95rem;">Verify your student status to
+                    continue</p>
+            </div>
+
+            <form id="login-form">
+                <!-- Name -->
+                <div class="form-group">
+                    <input type="text" id="name" class="form-input" placeholder=" " required autocomplete="name">
+                    <label for="name" class="form-label">Full Name</label>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <input type="email" id="email" class="form-input" placeholder=" " required autocomplete="email">
+                    <label for="email" class="form-label">University Email (.edu.in)</label>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <input type="password" id="password" class="form-input" placeholder=" " required
+                        autocomplete="new-password" minlength="6">
+                    <label for="password" class="form-label">Password (min 6 characters)</label>
+                </div>
+
+                <!-- Grade and University -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <select id="grade" class="form-select" required>
+                            <option value="">Select Year</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                            <option value="Masters">Masters</option>
+                            <option value="PhD">PhD</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <select id="university" class="form-select" required>
+                            <option value="">Select University</option>
+                            <option value="IIT Delhi">IIT Delhi</option>
+                            <option value="IIT Bombay">IIT Bombay</option>
+                            <option value="Delhi University">Delhi University</option>
+                            <option value="Pune University">Pune University</option>
+                            <option value="JNU">JNU</option>
+                            <option value="Bangalore University">Bangalore University</option>
+                            <option value="Anna University">Anna University</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Avatar Selection -->
+                <p
+                    style="font-size: 0.9rem; color: var(--color-text-secondary); margin-bottom: 14px; margin-top: 10px;">
+                    Choose Your Avatar</p>
+                <div class="avatar-grid">
+                    <div class="avatar-option" data-src="av1"><img
+                            src="https://api.dicebear.com/7.x/notionists/svg?seed=Felix" alt="Avatar 1"></div>
+                    <div class="avatar-option" data-src="av2"><img
+                            src="https://api.dicebear.com/7.x/notionists/svg?seed=Aneka" alt="Avatar 2"></div>
+                    <div class="avatar-option" data-src="av3"><img
+                            src="https://api.dicebear.com/7.x/notionists/svg?seed=Zack" alt="Avatar 3"></div>
+                    <div class="avatar-option" data-src="av4"><img
+                            src="https://api.dicebear.com/7.x/notionists/svg?seed=Luna" alt="Avatar 4"></div>
+                </div>
+
+                <div id="form-error" class="error-msg" style="margin-bottom: 20px; text-align: center;"></div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-check-circle" style="margin-right: 8px;"></i>
+                    Verify & Enter
+                </button>
+            </form>
+
+            <p style="text-align: center; margin-top: 24px; font-size: 0.85rem; color: var(--color-text-muted);">
+                By entering, you agree to our <a href="#"
+                    style="text-decoration: underline; color: var(--color-accent-1);">Code of Conduct</a>.
+            </p>
+        </div>
+
+    </div>
+
+    <script type="module" src="./assets/js/auth.js"></script>
+    <script>
+        gsap.from("#login-card", {
+            y: 60,
+            opacity: 0,
+            duration: 1.2,
+            ease: "power4.out"
+        });
+
+        gsap.from(".form-group, .form-grid", {
+            y: 20,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.1,
+            delay: 0.3,
+            ease: "power2.out"
+        });
+
+        gsap.from(".avatar-grid", {
+            scale: 0.9,
+            opacity: 0,
+            duration: 0.8,
+            delay: 0.6,
+            ease: "back.out(1.2)"
+        });
+    </script>
+</body>
+
+</html>

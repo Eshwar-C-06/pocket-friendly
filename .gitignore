@@ -1,0 +1,11 @@
+# Firebase
+.env
+
+# OS
+.DS_Store
+
+# Editor
+.vscode
+
+# Node (if added later)
+node_modules

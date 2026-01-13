@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Pocket Friendly</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/main.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(61, 52, 139, 0.1), rgba(247, 184, 1, 0.05));
+        }
+
+        .mission-stmt {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            max-width: 900px;
+        }
+
+        .content-section {
+            padding: 100px 0;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .uni-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .uni-image img {
+            width: 100%;
+            height: auto;
+        }
+
+        .goal-card {
+            background: linear-gradient(135deg, rgba(61, 52, 139, 0.1), rgba(118, 120, 237, 0.05));
+            border: 1px solid rgba(247, 184, 1, 0.2);
+            padding: 40px 32px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 24px;
+        }
+
+        .goal-card h3 {
+            font-size: 1.5rem;
+            color: var(--color-accent-1);
+            margin-bottom: 12px;
+        }
+
+        .developers-section {
+            background: var(--color-bg-secondary);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .dev-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 50px;
+        }
+
+        .dev-card {
+            background: rgba(118, 120, 237, 0.05);
+            border: 1px solid rgba(118, 120, 237, 0.2);
+            padding: 40px 24px;
+            border-radius: var(--radius-lg);
+            transition: all 0.4s ease;
+        }
+
+        .dev-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--color-accent-1);
+            box-shadow: 0 15px 40px rgba(247, 184, 1, 0.15);
+        }
+
+        .dev-placeholder {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content flex-between">
+            <a href="index.html" class="logo">Pocket<span>Friendly</span></a>
+            <ul class="flex nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="sell.html" class="nav-link">Sell Item</a></li>
+                <li><a href="about.html" class="nav-link active">About</a></li>
+            </ul>
+            <a href="login.html" class="btn btn-outline" id="auth-btn">Student Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="mission-stmt">
+                We believe education should be
+                <span class="text-gradient">collaborative, not competitive.</span>
+            </h1>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="content-section">
+        <div class="container">
+            <div class="content-grid">
+                <div class="uni-image">
+                    <img src="./assets/images/university_1.webp" alt="Modern University Campus">
+                </div>
+                <div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Our Story</h2>
+                    <p
+                        style="color: var(--color-text-secondary); font-size: 1.05rem; margin-bottom: 20px; line-height: 1.8;">
+                        Pocket Friendly was born from a simple observation: students across India struggle with
+                        expensive textbooks and fragmented study resources, while valuable materials from seniors go
+                        unused.
+                    </p>
+                    <p style="color: var(--color-text-secondary); font-size: 1.05rem; line-height: 1.8;">
+                        We created a platform where verified students can safely exchange academic resources, building a
+                        collaborative learning ecosystem that reduces costs and improves access to quality education.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Goals -->
+    <section class="content-section" style="background: var(--color-bg-secondary);">
+        <div class="container">
+            <div class="content-grid" style="grid-template-columns: 1fr 1fr;">
+                <div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 32px;">Our Goals</h2>
+
+                    <div class="goal-card">
+                        <h3><i class="fas fa-graduation-cap" style="margin-right: 10px;"></i> Democratize Learning</h3>
+                        <p style="color: var(--color-text-secondary); line-height: 1.7;">
+                            Make quality educational resources accessible to every student, regardless of their
+                            financial background.
+                        </p>
+                    </div>
+
+                    <div class="goal-card">
+                        <h3><i class="fas fa-shield-alt" style="margin-right: 10px;"></i> Foster Safe Communities</h3>
+                        <p style="color: var(--color-text-secondary); line-height: 1.7;">
+                            Create a verified, trusted environment where students help each other without exploitation
+                            or spam.
+                        </p>
+                    </div>
+
+                    <div class="goal-card">
+                        <h3><i class="fas fa-leaf" style="margin-right: 10px;"></i> Promote Sustainability</h3>
+                        <p style="color: var(--color-text-secondary); line-height: 1.7;">
+                            Encourage reuse of textbooks and materials, reducing waste and environmental impact.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="uni-image">
+                    <img src="./assets/images/university_2.webp" alt="University Library">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developers Section -->
+    <section class="developers-section">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 16px;">Meet the Team</h2>
+            <p style="color: var(--color-text-secondary); max-width: 600px; margin: 0 auto 20px;">
+                Built by students, for students. Our diverse team is passionate about making education accessible.
+            </p>
+
+            <div class="dev-grid">
+                <div class="dev-card">
+                    <div class="dev-placeholder">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4 style="font-size: 1.1rem; margin-bottom: 8px;">Developer 1</h4>
+                    <p style="color: var(--color-text-secondary); font-size: 0.9rem;">Full Stack Developer</p>
+                </div>
+
+                <div class="dev-card">
+                    <div class="dev-placeholder">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4 style="font-size: 1.1rem; margin-bottom: 8px;">Developer 2</h4>
+                    <p style="color: var(--color-text-secondary); font-size: 0.9rem;">UI/UX Designer</p>
+                </div>
+
+                <div class="dev-card">
+                    <div class="dev-placeholder">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4 style="font-size: 1.1rem; margin-bottom: 8px;">Developer 3</h4>
+                    <p style="color: var(--color-text-secondary); font-size: 0.9rem;">Backend Engineer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="logo" style="margin-bottom: 12px;">Pocket<span>Friendly</span></div>
+                    <p>📧 contact@pocketfriendly.edu.in</p>
+                    <p>📞 +91 9876543210</p>
+                </div>
+
+                <div class="footer-social">
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                </div>
+
+                <div class="back-to-top">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Pocket Friendly. Built for students, by students.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="./assets/js/app.js"></script>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Reveal
+        gsap.from(".mission-stmt", {
+            y: 100,
+            opacity: 0,
+            duration: 1.5,
+            ease: "power4.out"
+        });
+
+        // Scroll Animations
+        gsap.utils.toArray(".content-grid").forEach(grid => {
+            gsap.from(grid.children, {
+                scrollTrigger: {
+                    trigger: grid,
+                    start: "top 75%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 60,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: "power3.out"
+            });
+        });
+
+        gsap.from(".goal-card", {
+            scrollTrigger: {
+                trigger: ".goal-card",
+                start: "top 80%"
+            },
+            x: -40,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: "power2.out"
+        });
+
+        gsap.from(".dev-card", {
+            scrollTrigger: {
+                trigger: ".dev-grid",
+                start: "top 80%"
+            },
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.15,
+            ease: "power3.out"
+        });
+    </script>
+</body>
+
+</html>

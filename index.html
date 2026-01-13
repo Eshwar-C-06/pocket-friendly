@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocket Friendly | Student-to-Student Learning Marketplace</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--header-height);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(61, 52, 139, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(247, 184, 1, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .trending-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+
+        .trending-tag {
+            background: linear-gradient(135deg, rgba(61, 52, 139, 0.2), rgba(118, 120, 237, 0.1));
+            border: 1px solid rgba(247, 184, 1, 0.3);
+            padding: 16px 20px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .trending-tag:hover {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(247, 184, 1, 0.2);
+        }
+
+        .trending-tag h4 {
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            color: var(--color-text-primary);
+        }
+
+        .trending-tag span {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .recent-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .item-card-img {
+            height: 200px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            margin: -32px -32px 20px -32px;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .item-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-content flex-between">
+            <a href="index.html" class="logo">Pocket<span>Friendly</span></a>
+
+            <ul class="flex nav-links">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="sell.html" class="nav-link">Sell Item</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+            </ul>
+
+            <a href="login.html" id="auth-btn" class="btn btn-outline">Student Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 id="hero-title">Academic Success, <span class="text-gradient">Shared Together.</span></h1>
+                    <p
+                        style="font-size: 1.15rem; color: var(--color-text-secondary); margin-bottom: 40px; line-height: 1.8;">
+                        The exclusive marketplace for verified students to buy, sell, and share affordable textbooks,
+                        handwritten notes, and curated learning resources. Safe. Verified. Student-first.
+                    </p>
+                    <div class="flex" style="gap: 20px;">
+                        <a href="sell.html" class="btn btn-primary">Start Selling</a>
+                        <a href="#explore" class="btn btn-outline">Explore Resources</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="./assets/images/students_sharing_books.webp"
+                        alt="Students collaborating and sharing books">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Searches -->
+    <section class="section" style="background: var(--color-bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <h2>🔥 Trending Right Now</h2>
+                <p style="color: var(--color-text-secondary);">What students are searching for this week</p>
+            </div>
+            <div class="trending-grid" id="trending-container">
+                <!-- Injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Pocket Friendly -->
+    <section class="section" id="explore">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Pocket Friendly?</h2>
+                <p style="color: var(--color-text-secondary); max-width: 600px; margin: 0 auto;">
+                    We believe education should be collaborative, not competitive. Join thousands of students helping
+                    each other succeed.
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Affordable Pricing</h3>
+                    <p>Buy textbooks at student-friendly prices. Save up to 70% compared to retail.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>Verified Students Only</h3>
+                    <p>Every user is verified through university email. Safe and trustworthy community.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Quality Resources</h3>
+                    <p>Access handwritten notes, PDFs, and study materials from top-performing peers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Uploads -->
+    <section class="section" style="background: var(--color-bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Recently Added Resources</h2>
+                <p style="color: var(--color-text-secondary);">Fresh listings from your fellow students</p>
+            </div>
+            <div class="recent-grid" id="recent-items">
+                <!-- Injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="logo" style="margin-bottom: 12px;">Pocket<span>Friendly</span></div>
+                    <p>📧 contact@pocketfriendly.edu.in</p>
+                    <p>📞 +91 9876543210</p>
+                </div>
+
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+
+                <div class="back-to-top">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Pocket Friendly. Built for students, by students.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="./assets/js/app.js"></script>
+    <script type="module">
+        import { fetchRecentListings } from './assets/js/services/listings.service.js';
+        import { fetchSubjects } from './assets/js/services/subjects.service.js';
+        import { formatCurrency } from './assets/js/utils.js';
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Render Trending (from cached subjects)
+        async function renderTrending() {
+            const trendingContainer = document.getElementById('trending-container');
+            try {
+                const subjects = await fetchSubjects();
+                // Take top 5 subjects as "trending"
+                const trending = subjects.slice(0, 5);
+
+                if (trending.length === 0) {
+                    trendingContainer.innerHTML = '<p style="color: var(--color-text-secondary); grid-column: 1/-1; text-align: center;">No trending subjects yet. Be the first to list!</p>';
+                    return;
+                }
+
+                trending.forEach((item, i) => {
+                    const tag = document.createElement('div');
+                    tag.className = 'trending-tag';
+                    tag.innerHTML = `
+                        <h4>${item.name}</h4>
+                        <span>${item.category}</span>
+                    `;
+                    trendingContainer.appendChild(tag);
+                });
+
+                // Animate after render
+                gsap.from(".trending-tag", {
+                    scrollTrigger: {
+                        trigger: "#trending-container",
+                        start: "top 80%"
+                    },
+                    y: 30,
+                    opacity: 0,
+                    duration: 0.6,
+                    stagger: 0.08,
+                    ease: "power2.out"
+                });
+            } catch (error) {
+                console.error('Failed to load trending:', error);
+                trendingContainer.innerHTML = '<p style="color: var(--color-text-secondary); grid-column: 1/-1; text-align: center;">Login to see trending subjects</p>';
+            }
+        }
+
+        // Render Recent Items (from Firestore)
+        async function renderRecentItems() {
+            const recentContainer = document.getElementById('recent-items');
+            try {
+                const items = await fetchRecentListings(4);
+
+                if (items.length === 0) {
+                    recentContainer.innerHTML = `
+                        <div style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                            <p style="color: var(--color-text-secondary); margin-bottom: 20px;">No listings yet. Be the first to share!</p>
+                            <a href="sell.html" class="btn btn-primary">Create First Listing</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                items.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <div class="item-card-img">
+                            ${item.imageUrl
+                            ? `<img src="${item.imageUrl}" alt="${item.title}">`
+                            : '<i class="fas fa-book" style="font-size: 3rem; color: var(--color-text-secondary);"></i>'}
+                        </div>
+                        <span style="font-size:0.8rem; color:var(--color-accent-1);">${item.subject || 'General'}</span>
+                        <h4 style="font-size:1rem; margin: 8px 0; min-height: 40px;">${item.title}</h4>
+                        <div class="flex-between">
+                            <span style="font-weight:700; color:var(--color-accent-2);">${formatCurrency(item.price)}</span>
+                            <span style="font-size:0.8rem; color:var(--color-text-secondary);">${item.type}</span>
+                        </div>
+                    `;
+                    recentContainer.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Failed to load recent items:', error);
+                recentContainer.innerHTML = '<p style="color: var(--color-text-secondary); grid-column: 1/-1; text-align: center;">Login to see recent listings</p>';
+            }
+        }
+
+        // Initialize
+        renderTrending();
+        renderRecentItems();
+
+        // Hero Animation
+        gsap.from("#hero-title", {
+            y: 80,
+            opacity: 0,
+            duration: 1.2,
+            ease: "power4.out",
+            delay: 0.3
+        });
+
+        gsap.from(".hero-text p", {
+            y: 40,
+            opacity: 0,
+            duration: 1,
+            ease: "power3.out",
+            delay: 0.5
+        });
+
+        gsap.from(".hero-text .btn", {
+            y: 20,
+            opacity: 0,
+            duration: 0.8,
+            ease: "back.out(1.7)",
+            delay: 0.7,
+            stagger: 0.15
+        });
+
+        gsap.from(".hero-image", {
+            x: 100,
+            opacity: 0,
+            duration: 1.2,
+            ease: "power4.out",
+            delay: 0.5
+        });
+
+        // Scroll Triggered Animations
+        gsap.utils.toArray(".feature-card").forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 60,
+                opacity: 0,
+                duration: 0.8,
+                delay: i * 0.15,
+                ease: "power3.out"
+            });
+        });
+    </script>
+</body>
+<script type="module" src="./assets/js/seed.js"></script>
+
+</html>

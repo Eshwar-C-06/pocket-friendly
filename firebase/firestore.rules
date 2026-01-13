@@ -1,0 +1,89 @@
+// =========================================
+// FIRESTORE SECURITY RULES
+// Deploy to Firebase Console
+// =========================================
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper: Check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper: Check if user owns the resource
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Helper: Check for valid university email domain
+    function hasUniversityEmail() {
+      return isAuthenticated() && 
+             (request.auth.token.email.matches('.*\\.edu\\.in$') ||
+              request.auth.token.email.matches('.*\\.ac\\.in$') ||
+              request.auth.token.email.matches('.*\\.edu$'));
+    }
+    
+    // ===================
+    // USERS COLLECTION
+    // ===================
+    match /users/{userId} {
+      // Any authenticated user can read user profiles
+      allow read: if isAuthenticated();
+      
+      // Only allow creation if authenticated with university email
+      // and creating their own document
+      allow create: if isAuthenticated() && 
+                       hasUniversityEmail() &&
+                       request.auth.uid == userId;
+      
+      // Users can only update their own profile
+      allow update: if isOwner(userId);
+      
+      // Prevent deletion (soft delete via status field instead)
+      allow delete: if false;
+    }
+    
+    // ===================
+    // LISTINGS COLLECTION
+    // ===================
+    match /listings/{listingId} {
+      // Any authenticated user can read listings
+      allow read: if isAuthenticated();
+      
+      // Only authenticated users can create listings
+      // Seller ID must match the authenticated user
+      allow create: if isAuthenticated() && 
+                       request.resource.data.sellerId == request.auth.uid;
+      
+      // Only the seller can update their listing
+      allow update: if isOwner(resource.data.sellerId);
+      
+      // Only the seller can delete their listing
+      allow delete: if isOwner(resource.data.sellerId);
+    }
+    
+    // ===================
+    // SUBJECTS COLLECTION
+    // ===================
+    match /subjects/{subjectId} {
+      // Public read (no auth required for subjects)
+      allow read: if true;
+      
+      // Only admins can write subjects (via backend in Phase 2)
+      allow write: if false;
+    }
+    
+    // ===================
+    // TRENDING COLLECTION
+    // ===================
+    match /trending/{trendingId} {
+      // Public read
+      allow read: if true;
+      
+      // Write restricted to backend
+      allow write: if false;
+    }
+  }
+}
